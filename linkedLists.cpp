@@ -72,6 +72,29 @@ public:
         }
     }
 
+    // Inseert in middle
+    void insert(int val, int pos)
+    {
+        if (pos == 0)
+        {
+            push_front(val);
+            return;
+        }
+        if (pos < 0)
+        {
+            cout << "Invalid position!" << endl;
+            return;
+        }
+        Node *temp = head;
+        for (int i = 0; i < pos - 1; i++)
+        {
+            temp = temp->next;
+        }
+        Node *newNode = new Node(val);
+        newNode->next = temp->next;
+        temp->next = newNode;
+    }
+
     // Delete from front
     void pop_front()
     {
@@ -118,6 +141,23 @@ public:
         tail->next = NULL;
     }
 
+    // Search in LL
+    int search(int key)
+    {
+        Node *temp = head;
+        int idx = 0;
+        while (temp != NULL)
+        {
+            if (temp->data == key)
+            {
+                return idx;
+            }
+            temp = temp->next;
+            idx++;
+        }
+        return -1;
+    }
+
     // Print Linked List
     void printLL()
     {
@@ -151,12 +191,10 @@ int main()
     ls.push_front(1);
     ls.push_front(2);
     ls.push_front(4);
-    ls.push_back(5);
-    ls.push_front(7);
-    ls.push_back(10);
-    ls.pop_front();
-    ls.pop_back();
 
     ls.printLL();
+    ls.insert(6, 1);
+    ls.printLL();
+    cout << ls.search(2);
     return 0;
 }
